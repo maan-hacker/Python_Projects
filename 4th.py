@@ -114,7 +114,31 @@ while True:
             print("-------------------------------------")
 
     elif choice == 6:   # Study Statistics
-        print("Study Statistics selected")
+        total_tasks = len(tasks)
+
+        completed_tasks = 0
+        pending_tasks = 0
+
+        for task in tasks:
+            if task["completed"]:
+                completed_tasks += 1
+            else:
+                pending_tasks += 1
+
+        print("\n----------- STUDY STATISTICS -----------")
+
+        print("Total Tasks: ", total_tasks)
+        print("Completed Tasks: ", completed_tasks)
+        print("Pending Tasks: ", pending_tasks)
+
+        if total_tasks > 0:
+            percentage = (completed_tasks / total_tasks) * 100
+            print("Completion Percentage: ", percentage, "%")
+
+        else:
+            print("Completion Percentage: 0%")
+
+        print("-----------------------------------------")
 
     elif choice == 7:   # Exit Program
         print("Thank you for using StudyFlow!")
