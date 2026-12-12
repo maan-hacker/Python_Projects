@@ -15,6 +15,18 @@ while True:
     print("9. Search Tasks")
     print("10. Filter Tasks by Subject")
     print("11. View Completed Tasks")
+    print("12. View Pending Tasks")
+    print("13. Count Tasks by Subject")
+    print("14. View Tasks Sorted by Subject")
+    print("15. Sort Tasks by Completion Status")
+    print("16. View Most Recently Added Task")
+    print("17. View Oldest Added Task")
+    print("18. Subject with Most Tasks")
+    print("19. Subject with Fewest Tasks")
+    print("20. View Tasks in Reverse Order")
+
+
+
 
     choice = int(input("\nEnter your choice: "))
 
@@ -114,7 +126,31 @@ while True:
             print("-------------------------------------")
 
     elif choice == 6:   # Study Statistics
-        print("Study Statistics selected")
+        total_tasks = len(tasks)
+
+        completed_tasks = 0
+        pending_tasks = 0
+
+        for task in tasks:
+            if task["completed"]:
+                completed_tasks += 1
+            else:
+                pending_tasks += 1
+
+        print("\n----------- STUDY STATISTICS -----------")
+
+        print("Total Tasks: ", total_tasks)
+        print("Completed Tasks: ", completed_tasks)
+        print("Pending Tasks: ", pending_tasks)
+
+        if total_tasks > 0:
+            percentage = (completed_tasks / total_tasks) * 100
+            print("Completion Percentage: ", percentage, "%")
+
+        else:
+            print("Completion Percentage: 0%")
+
+        print("-----------------------------------------")
 
     elif choice == 7:   # Exit Program
         print("Thank you for using StudyFlow!")
@@ -193,7 +229,6 @@ while True:
         if not found:
             print("\nNo tasks found for this subject.")
 
-
     elif choice == 11: # Vew Completed Tasks
         found = False 
 
@@ -213,6 +248,180 @@ while True:
             print("\n No completed task found!")
 
         print("---------------------------------------")
+
+    elif choice == 12:
+        found = False
+
+        print("\n---------- PENDING TASKS ----------")
+
+        for task in tasks:
+            if not task["completed"]:
+
+                # Display Task
+                print("\nTask ID: ", task["id"])
+                print("Title: ", task["title"])
+                print("Subject: ", task["subject"])
+                found = True
+
+        if not found:
+            print("\nNo pending tasks found!")
+
+        print("---------------------------------------")
+
+    elif choice == 13:
+        subject_counts = {}
+
+        for task in tasks:
+            subject = task["subject"]
+
+            if subject in subject_counts:
+                subject_counts[subject] += 1
+            else:
+                subject_counts[subject] = 1
+
+        print("\n---------- TASKS BY SUBJECT ----------")
+
+        if len(subject_counts) == 0:
+            print("No task available.")
+        else:
+            for subject, count in subject_counts.items():
+                print(f"{subject}: {count} tasks")
+
+        print("--------------------------------------")
+
+    elif choice == 14:
+        if len(tasks) == 0:
+            print("\nNo tasks available to sort.")
+        else:
+            sorted_tasks = sorted(tasks, key=lambda task: task["subject"].lower())
+
+            print("\n---------- TASKS SORTED BY SUBJECTED ----------")
+
+            for task in sorted_tasks:
+                status = "Completed" if task["completed"] else "Pending"
+
+                print(f"\nTask ID: {task["id"]}")
+                print(f"Title: {task["title"]}")
+                print(f"Subject: {task["subject"]}")
+                print(f"Status: {status}")
+
+            print("-------------------------------------------------")
+
+    elif choice == 15:
+        if len(tasks) == 0:
+            print("\nNo tasks available to sort.")
+        else:
+            sorted_tasks = sorted(tasks, key=lambda task: task["completed"])
+
+            print("\n---------- TASKS BY COMPLETION STATUS ----------")
+
+            for task in sorted_tasks:
+                status = "Completed" if task["completed"] else "Pending"
+
+                # Display Task
+
+                print(f"\nTask ID: {task["id"]}")
+                print(f"Title: {task["title"]}")
+                print(f"Subject: {task["subject"]}")
+                print(f"Status: {task["status"]}")
+
+            print("-------------------------------------------------")
+
+    elif choice == 16:
+        if len(tasks) == 0:
+            print("\nNo tasks available.")
+        else:
+            latest_task = task[-1]
+
+            print("\n---------- MOST RECENT TASK ----------")
+            print(f"Task ID: {latest_task["id"]}")
+            print(f"Title: {latest_task["title"]}")
+            print(f"Subjects: {latest_task["subject"]}")
+
+            status = "Completed" if latest_task["completed"] else "Pending"
+            print(f"Status: {status}")
+
+            print("----------------------------------------")
+
+    elif choice == 17:
+        if len(tasks) == 0:
+            print("\nNo tasks available.")
+        else:
+            oldest_task = task[0]
+
+        # Display Task
+
+        print("\n----------- OLDEST TASK -----------")
+        print(f"Task ID: {oldest_task["id"]}")
+        print(f"Title: {oldest_task["title"]}")
+        print(f"Subject: {oldest_task['subject']}")
+
+        status = "Completed" if oldest_task['completed'] else "Pending"
+        print(f"Status: {status}")
+
+        print("------------------------------------")
+
+    elif choice == 18:
+        if len(tasks) == 0:
+            print("No task available.")
+        else:
+            subject_counts = {}     # Empty dictionary
+
+            for task in tasks:
+                subject = task["subject"]
+
+                if subject in subject_counts:
+                    subject_counts[subject] += 1
+                else:
+                    subject_counts[subject] = 1
+
+            max_subject = max(subject_counts, key=subject_counts.get)
+
+            print("\n---------- SUBJECT WITH MOST TASKSs ----------")
+            print(f"Subject: {max_subject}")
+            print(f"Total Tasks: {subject_counts[max_subject]}")
+            print("------------------------------------------------")
+
+    elif choice == 19:
+        if len(tasks) == 0:
+            print("\nNo task available.")
+        else:
+            subject_counts = {}
+
+            for task in tasks:
+                subject = task["subject"]
+
+                if subject in subject_counts:
+                    subject_counts[subject] += 1
+                else:
+                    subject_counts[subject] = 1
+
+            min_subject = min(subject_counts, key=subject_counts.get)
+
+            print("\n----------- SUBJECT WITH FEWEST TASKS ----------")
+            print(f"Subject: {min_subject}")
+            print(f"Total Tasks: {subject_counts[min_subject]}")
+            print("--------------------------------------------------")
+
+    elif choice == 20:
+        if len(tasks) == 0:
+            print("\nNo task available.")
+        else:
+            print("\n---------- TASKS (NEWEST FIRST) ----------")
+
+            for task in reversed(tasks):
+                status = "Completed" if task["completed"] else "Pending"
+
+                # Display Task
+                print(f"\nTask ID: {task["id"]}")
+                print(f"Title: {task["title"]}")
+                print(f"Subject: {task["subject"]}")
+                print(f"Status: {status}")
+
+            print("--------------------------------------------")
+
+    
+
 
     else:
         print("Invalid choice! Please Try Again.")
