@@ -170,7 +170,7 @@ while True:
 
             for task in tasks:
 
-                if search_title.lower() in task["title"].lower():
+                if search_title.lower() == task["title"].lower():
 
                     print("\n--------- TASK FOUND ---------")
 
