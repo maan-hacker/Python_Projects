@@ -191,7 +191,7 @@ while True:
                 found = True
 
         if not found:
-            print("\nNo tasks foud for this subject!")
+            print("\nNo tasks found for this subject!")
 
     elif choice == 11:  # View Completed Tasks
         found = False
