@@ -4,7 +4,6 @@ while True:
     print("\n----------------------")
     print("         Study Flow")
     print("----------------------")
-    
     print("1. Add New Task")
     print("2. View All Tasks")
     print("3. Completed a Task")
@@ -34,11 +33,11 @@ while True:
 
         print("\nTask added successfully!")
 
-    elif choice == 2:
+    elif choice == 2:   # View All Tasks
         if len(tasks) == 0:
             print("\nNo task found. Please add a task first.")
 
-        else:   # View All Tasks
+        else:   
             print("\n---------- YOUR TASKS ----------")
 
             for task in tasks:
@@ -193,7 +192,7 @@ while True:
                 found = True
                 break
         if not found:
-            print("\nNo tasks found for this subject")
+            print("\nNo tasks found for this subject.")
 
     elif choice == 11:      # View Completed Tasks
         found = False

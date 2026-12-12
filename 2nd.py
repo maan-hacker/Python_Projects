@@ -201,8 +201,8 @@ while True:
         for task in tasks:
             if task["completed"] == True:
                 print("\nTask ID: ", task["id"])
-                print("\nTitle: ", task["title"])
-                print("\nSubject: ", task["subject"])
+                print("Title: ", task["title"])
+                print("Subject: ", task["subject"])
 
                 found = True
 
