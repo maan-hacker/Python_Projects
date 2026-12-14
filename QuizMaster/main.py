@@ -57,5 +57,50 @@ while True:
         print("\nThank you for using QuizMaster!")
         break
 
+    elif choice == 3:       # - For Addition of questions to Quiz
+        if len(quizzes) == 0:
+            print("\nNo quizzes available. Create a quiz first.")
+        else:
+            print("\n----------- AVAILABLE QUIZZES ----------")
+
+            for quiz in quizzes: 
+                print(f"TASK ID: {quiz['id']} | Title: {quiz['title']}")
+
+            quiz_id = int(input("\nEnter Quiz ID: "))
+            selected_quiz = None
+
+            for quiz in quizzes:
+                if quiz["id"] == quiz_id:
+                    selected_quiz = quiz
+                    break
+
+            if selected_quiz is None:
+                print("\nInvalid Quiz ID.")
+            else:
+                question_text = input("\nEnter your question: ")
+
+                options = []
+
+                for i in range(4):
+                    option = input(f"Enter option {i + 1}: ")
+                    options.append(option)
+
+                correct_answer = int(input("Enter correct option number (1 - 42): "))
+
+                if correct_answer < 1 or correct_answer > 4:
+                    print("\nInvalid option number. Question not added.")
+                else:
+                    question = {
+                        "question": question_text,
+                        "option": options,
+                        "correct_answer": correct_answer
+                    }
+
+                    selected_quiz["questions"].append(question)
+
+                    print("\nQuestion added successfully!")
+
+    
+
     else:
         print("\nThis feature is not available yet.")
