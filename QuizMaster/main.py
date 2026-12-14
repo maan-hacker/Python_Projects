@@ -100,6 +100,70 @@ while True:
 
                     print("\nQuestion added successfully!")
 
+    elif choice == 4:       # - For attempting a quiz
+        if len(quizzes) == 0:
+            print("\nNo quizzes available.")
+        else:
+            print("\n---------- AVAILABLE QUIZZES ----------")
+
+            for quiz in quizzes:
+                print(f"{quiz['id']}. {quiz['title']} {quiz['subject']}")
+
+            quiz_id = int(input("\nEnter Quiz ID to attemtp: "))
+            found = False
+
+            for quiz in quizzes:
+                if quiz["id"] == quiz_id:
+                    found = True
+
+                    if len(quiz["questions"]) == 0:
+                        print("\nThis quiz has no questions yet.")
+                        break
+
+                    score = 0
+                    total_questions = len(quiz["questions"])
+
+                    print(f"\nStarting Quiz: {quiz['title']}")
+                    print("---------------------------------")
+
+                    for index, question in enumerate(quiz["questions"]):
+                        print(f"\nQuestion {index + 1}: {question['question']}")
+
+                        for option_index, option in enumerate(question["options"]):
+                            print(f"{option_index + 1}. {option}")
+
+                        answer = int(input("Your answer (1-4): "))
+
+                        if answer == question["correct_answer"]:
+                            print("Correct!")
+                            score += 1
+                        else:
+                            print("Incorrect!")
+
+                    percentage = (score / total_questions) * 100
+
+                    print("\n---------- QUIZ RESULT ----------")
+                    print(f"Quiz: {quiz['title']}")
+                    print(f"Score: {score}/{total_questions}")
+                    print(f"Percentage: {percentage:.2f}%")
+                    print("-----------------------------------")
+
+                    result = {      # dictionary
+                        "quiz_id" : quiz["id"],
+                        "quiz_title" : quiz["title"], 
+                        "score": score,
+                        "total_questions": total_questions,
+                        "percentage": percentage
+
+                    }
+
+                    quiz_results.append(result)
+                    break
+
+                if not found:
+                    print("\nQuiz ID not found!")
+
+                            
     
 
     else:
